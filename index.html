@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For Precious ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      overflow-x: hidden;
+    }
+
+    /* SCREEN CONTAINER */
+    .screen {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 50px 20px;
+    }
+
+    /* CARD */
+    .card {
+      background: white;
+      max-width: 760px;
+      width: 100%;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+      text-align: center;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    h1, h2 {
+      color: #ff4d6d;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 18px;
+      color: #444;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    /* PHOTOS */
+    .photos {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 25px;
+    }
+
+    .photos img {
+      width: 45%;
+      max-width: 220px;
+      border-radius: 15px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    /* BUTTONS */
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 25px;
+    }
+
+    button {
+      padding: 12px 28px;
+      font-size: 17px;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #yesBtn {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    #yesBtn:hover { transform: scale(1.1); }
+
+    #noBtn {
+      background: #ddd;
+      position: relative;
+    }
+
+    /* HEARTS */
+    .heart {
+      position: fixed;
+      bottom: -10px;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+      color: rgba(255,0,128,0.8);
+      z-index: 1;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-110vh); opacity: 0; }
+    }
+
+    /* POPUP */
+    .popup {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+      z-index: 5;
+    }
+
+    .popup-content {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      max-width: 420px;
+      text-align: center;
+    }
+
+    /* FINAL SCREEN */
+    #finalScreen {
+      display: none;
+      padding: 40px;
+      text-align: center;
+    }
+
+    /* Music status */
+    #musicStatus {
+      color: #ff4d6d;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- MAIN SCREEN -->
+<div class="screen" id="mainScreen">
+  <div class="card">
+    <h1>Hey Precious ❤️</h1>
+    <p> 
+      Loving you is my favorite thing in this world.
+      Every moment with you feels safe, warm, and real —
+      and I’m grateful for you every single day.I wake up so happy everyday knowing I get to love the most prettiest girl ever. This is not a perfect way of asking you to be my valentines but baby it's special to me. I love you with all my heart Kawe.So, WILL YOU BE MY VALENTINES?🥰🥺
+    </p>
+
+    <!-- PHOTOS -->
+    <div class="photos">
+      <img src="images/us1.jpg" alt="Us together">
+      <img src="images/us2.jpg" alt="Us together">
+    </div>
+
+    <!-- BUTTONS -->
+    <div class="buttons">
+      <button id="yesBtn" onclick="sayYes()">YES 😍</button>
+      <button id="noBtn" onmouseover="moveNo()">NO 🙄</button>
+    </div>
+
+    <p id="musicStatus"></p>
+  </div>
+</div>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+  <div class="popup-content">
+    <h2>💌 I knew it</h2>
+    <p>Thank you for choosing me. I don’t take your love for granted — ever.</p>
+    <button onclick="goFinal()">Continue 💕</button>
+  </div>
+</div>
+
+<!-- FINAL SCREEN -->
+<div class="screen" id="finalScreen">
+  <div class="card">
+    <h1>Precious 💖</h1>
+    <p>
+      I choose you — in the little moments,
+      in the hard days, and in the beautiful future we’re building.
+      <br><br>
+      No matter what comes our way, my heart is yours.
+    </p>
+    <h2>Happy Valentine’s Day ❤️</h2>
+  </div>
+</div>
+
+<!-- MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="music/love.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  // NO button prank
+  function moveNo() {
+    const btn = document.getElementById("noBtn");
+    btn.style.transform =
+      `translate(${Math.random()*200-100}px, ${Math.random()*200-100}px)`;
+  }
+
+  // YES button → popup + music + hearts
+  function sayYes() {
+    document.getElementById("popup").style.display = "flex";
+    document.getElementById("bgMusic").play();
+    document.getElementById("musicStatus").innerText = "🎵 Music is playing";
+    startHearts();
+  }
+
+  // Continue → final screen
+  function goFinal() {
+    document.getElementById("popup").style.display = "none";
+    document.getElementById("mainScreen").style.display = "none";
+    document.getElementById("finalScreen").style.display = "flex";
+  }
+
+  // Hearts animation
+  function startHearts() {
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 15 + "px";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }, 300);
+  }
+</script>
+</body>
+</html>
+
